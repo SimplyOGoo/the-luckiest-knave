@@ -106,7 +106,6 @@ public class LuckyKnave {
         int ran = rand.nextInt(13) + 1;
         if (twoEasy(false) == true && LuckyKnave.hitCount >= 1){
             ran = 2;
-            System.out.println("in if state:" + ran);
         }
         String deal = String.valueOf(ran);
         cardTotal(ran);
