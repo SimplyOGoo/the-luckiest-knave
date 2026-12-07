@@ -1,4 +1,4 @@
-//v1.0
+//v1.3
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Random;
@@ -337,8 +337,12 @@ public class LuckyKnave {
                 System.out.println("But, back to betting for you!");
                 System.out.println("And no we don't take credits");
             } else if (text.equals("High Steaks") || text.equals("high steaks") || text.equals("High steaks") || text.equals("high Steaks") || text.equals("HS") || text.equals("hs")){
-                LuckyKnave.steakActive = true;
-                System.out.println("High Steak Multipliuer Activated");
+                for (int i = 0; i < LuckyKnave.playUpgrades.size(); i++){
+                    if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(12))){
+                        LuckyKnave.steakActive = true;
+                        System.out.println("High Steaks Multiplier Activated");
+                    }
+                }
             } else {
                 System.out.println("Numbers please, put 1 or something");
                 LuckyKnave.bet = 0;
@@ -990,7 +994,7 @@ public class LuckyKnave {
             if (LuckyKnave.cardTotal != 21){
                 System.out.println("Hit or Stand?");
                 //player chooses to hit or stand
-                String option = LuckyKnave.scanner.next();
+                String option = LuckyKnave.scanner.nextLine();
                 //hit includes the stand options to make sure no other text is shown
                 hit(option);
                 bustCheck();
