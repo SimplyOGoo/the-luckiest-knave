@@ -1,4 +1,4 @@
-//v1.3
+//v2.0
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Random;
@@ -38,6 +38,7 @@ public class LuckyKnave {
     public static boolean push = false;
     public static boolean TweOne = false;
     public static boolean turn = true;
+    public static int story = 1;
     //upgrades below don't need to be reset
     public static int shopCounter = 0;
     public static ArrayList<String> upgrades = new ArrayList<>();
@@ -57,6 +58,28 @@ public class LuckyKnave {
     public static double costMul = 1.0;
     public static ArrayList<Integer> perishables = new ArrayList<>();
     public static ArrayList<String> playUpgrades = new ArrayList<>();
+    //stat variables
+    public static int tokensLost = 0;
+    public static int tokensGained = 0;
+    public static int upgradesBought = 0;
+    public static int blackjackCount = 0;
+    public static int perishablesUsed = 0;
+    public static int roundsPlayed = 0;
+    public static int tipsPayed = 0;
+    //achievement variables
+    public static boolean tipper = false;
+    public static boolean boxLobber = false;
+    public static int lobberTimes = 0;
+    public static int askedAnthoniTimes = 0;
+    public static boolean notShy = false;
+    public static boolean hadUpgrade = false;
+    public static boolean notKnave = false;
+    public static boolean realGambler = false;
+    public static int steakRoundCount = 0;
+    public static boolean steakMeat = false;
+    public static boolean insured = false;
+    public static boolean cute = false;
+    public static int timeTEUsed = 0;
 
     public static void assignUpgrades(){
         //All shop upgrades after you reach 150 tokens will increase in value by 10% of your current tokens every 50 tokens the percentage goes down by 0.5% (Ex. 200 - 9.5%)
@@ -147,6 +170,7 @@ public class LuckyKnave {
         if (LuckyKnave.turn == true){
         if (twoEasy(true) == true && LuckyKnave.hitCount >= 1){
             LuckyKnave.cardTotal = LuckyKnave.cardTotal + 2;
+            LuckyKnave.timeTEUsed++;
         } else if(c == 1){
             LuckyKnave.cardTotal = LuckyKnave.cardTotal + aceValue(translate(c));
         } else if (c == 11){
@@ -220,16 +244,16 @@ public class LuckyKnave {
                 bustCheck();
             } else {
                 LuckyKnave.turn = false;
-                System.out.println("You got 21?!?");
-                System.out.println("The Box has to cook now!");
+                System.out.println("The Box: You got 21?!?");
+                System.out.println("The Box: The Box has to cook now!");
                 LuckyKnave.TweOne = true;
             }
         }
         } else {
             //prints text if you did get Blackjack
             System.out.println("You got " + LuckyKnave.card1 + " and " + LuckyKnave.card2);
-            System.out.println("You got Blackjack! That's the name of the Game!");
-            System.out.println("Watch me match that!");
+            System.out.println("The Box: You got Blackjack! That's the name of the Game!");
+            System.out.println("The Box: Watch me match that!");
             LuckyKnave.TweOne = true;
         }
         //after the player turn ends the dealer's turn begins 
@@ -306,26 +330,26 @@ public class LuckyKnave {
             if (LuckyKnave.bet > 0){
             //compares bet to what you actually have
             if (LuckyKnave.bet > LuckyKnave.tokens){
-                System.out.println("Hey! Who you think you are betting more than you have?");
-                System.out.println("Don't you dare! Think you getting away with that");
+                System.out.println("The Box: Hey! Who you think you are betting more than you have?");
+                System.out.println("The Box: Don't you dare! Think you getting away with that");
             } else if (LuckyKnave.bet == LuckyKnave.tokens){
-               System.out.println("Ah All-in I see");
-               System.out.println("Your either smart or very generous");
-               System.out.println("This is for me right?");
-               System.out.println("Of course not! your here to win big!"); 
+               System.out.println("The Box: Ah All-in I see");
+               System.out.println("The Box: Your either smart or very generous");
+               System.out.println("The Box: This is for me right?");
+               System.out.println("The Box: Of course not! your here to win big!"); 
                allIn = true;
             } else if (LuckyKnave.bet <= 0){
                 if (instTime == 0){
-                    System.out.println("Who do you think you are?");
-                    System.out.println("We can't take 0! Or negatives! We don't give you money!");
-                    System.out.println("I am going to wait for you to put a real bet down...");
+                    System.out.println("The Box: Who do you think you are?");
+                    System.out.println("The Box: We can't take 0! Or negatives! We don't give you money!");
+                    System.out.println("The Box: I am going to wait for you to put a real bet down...");
                 } else if (instTime == 1){
-                    System.out.println("Hey! I'm not kidding here!");
-                    System.out.println("I don't have all day if your going to be playing this twice!");
+                    System.out.println("The Box: Hey! I'm not kidding here!");
+                    System.out.println("The Box: I don't have all day if your going to be playing this twice!");
                 } else if (instTime == 2){
-                    System.out.println("Oh so three time now? Your really asking for it");
-                    System.out.println("Say you know third times the charm right?");
-                    System.out.println("So it's a lucky number...");
+                    System.out.println("The Box: Oh so three time now? Your really asking for it");
+                    System.out.println("The Box: Say you know third times the charm right?");
+                    System.out.println("The Box: So it's a lucky number...");
                     System.out.print("\nSo your so lucky to win... \nA ONE WAY TRIP OUT OF HERE!");
                     System.exit(0);
                 }
@@ -336,6 +360,7 @@ public class LuckyKnave {
                 System.out.println("\nBeautiful I know...");
                 System.out.println("But, back to betting for you!");
                 System.out.println("And no we don't take credits");
+                System.out.println("What is your bet? (You have " + LuckyKnave.tokens + " tokens)");
             } else if (text.equals("High Steaks") || text.equals("high steaks") || text.equals("High steaks") || text.equals("high Steaks") || text.equals("HS") || text.equals("hs")){
                 for (int i = 0; i < LuckyKnave.playUpgrades.size(); i++){
                     if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(12))){
@@ -344,7 +369,7 @@ public class LuckyKnave {
                     }
                 }
             } else {
-                System.out.println("Numbers please, put 1 or something");
+                System.out.println("The Box: Numbers please, put 1 or something");
                 LuckyKnave.bet = 0;
             }
         }
@@ -401,8 +426,8 @@ public class LuckyKnave {
             System.out.println("Two Easy Used");
         } else {
             //if the player did not input viable stand inputs or viable hit inputs (since this is called from the hit void) it tells you to reinput
-            System.out.println("Well I'm not sure what your telling me now");
-            System.out.println("Like actually tell me next time");
+            System.out.println("The Box: Well I'm not sure what your telling me now");
+            System.out.println("The Box: Like actually tell me next time");
         }
     }
 
@@ -637,7 +662,7 @@ public class LuckyKnave {
             if(LuckyKnave.cardTotal > 21 && LuckyKnave.ace == 1){
                 LuckyKnave.bustP = true;
                 displayHand();
-                System.out.println("You Busted");
+                System.out.println("The Box: You Busted");
                 LuckyKnave.turn = false;
             } else if (LuckyKnave.cardTotal > 21 && LuckyKnave.ace == 11){
                 LuckyKnave.bustP = false;
@@ -908,18 +933,22 @@ public class LuckyKnave {
         LuckyKnave.lastBet = LuckyKnave.bet;
         LuckyKnave.lastTokens = LuckyKnave.tokens;
         //displays results of the round and rewards or penalizes by bet accordingly
+        if (TweOne == true){
+            LuckyKnave.blackjackCount++;
+        }
         if (bustP == true){ //Player loses
-            System.out.println("\nYou busted, so I'll take that bet");
+            System.out.println("\nThe Box: You busted, so I'll take that bet");
             //takes tokens
             floorStains();
             if (LuckyKnave.roundInsurance == true){
                 LuckyKnave.bet -= LuckyKnave.insurance;
             }
             LuckyKnave.tokens = LuckyKnave.tokens - LuckyKnave.bet;
+            LuckyKnave.tokensLost += LuckyKnave.bet;
             LuckyKnave.winInts = 0;
         } else if (bustD == true){ //Player wins
-            System.out.println("\nOh dang it I busted");
-            System.out.println("You win I guess");
+            System.out.println("\nThe Box: Oh dang it I busted");
+            System.out.println("The Box: You win I guess");
             LuckyKnave.winInts++;
             //grants tokens
             floorStains();
@@ -929,42 +958,46 @@ public class LuckyKnave {
             LuckyKnave.tokens = LuckyKnave.tokens + LuckyKnave.bet;
         } else if (push == true){ //Player ties/pushes
             //does nothing the bet will reset at the end of the conditional
-            System.out.println("\nPush, you get your bet back.");
+            System.out.println("\nThe Box: Push, you get your bet back.");
             knavesKin();
             pushMore();
         } else if (LuckyKnave.cardTotal > LuckyKnave.dealerTotal){ //Player wins
-            System.out.println("\nOh so you won!");
-            System.out.println("You just got lucky I'm sure");
-            System.out.println("Besides 'The Box' always wins in the end!");
+            System.out.println("\nThe Box: Oh so you won!");
+            System.out.println("The Box: You just got lucky I'm sure");
+            System.out.println("The Box: Besides 'The Box' always wins in the end!");
             LuckyKnave.winInts++;
             floorStains();
             moneyMaker();
             knavesKin();
             highSteaks(LuckyKnave.steakActive);
             LuckyKnave.tokens = LuckyKnave.tokens + LuckyKnave.bet;
+            LuckyKnave.tokensGained += LuckyKnave.bet;
         } else if ((LuckyKnave.cardTotal < LuckyKnave.dealerTotal) && boxCutter() == false){ //Player Loses
-            System.out.println("\nThe Box always wins");
-            System.out.println("Told you can't soften these edges!");
+            System.out.println("\nThe Box: The Box always wins");
+            System.out.println("The Box: Told you can't soften these edges!");
             floorStains();
             if (LuckyKnave.roundInsurance == true){
                 LuckyKnave.bet -= LuckyKnave.insurance;
             }
             LuckyKnave.tokens = LuckyKnave.tokens - LuckyKnave.bet;
+            LuckyKnave.tokensLost += LuckyKnave.bet;
             LuckyKnave.winInts = 0;
         }
         //resets bet so it doesn't interfere with anything on chance it could
         if (LuckyKnave.tokens <= 0){
-            System.out.println("\nMaybe going all in wasn't worth it");
-            System.out.println("I mean it is the only way to lose ALL of your tokens");
-            System.out.println("But, hey I appreciate the " + LuckyKnave.bet + " tokens");
-            System.out.println("You know digital pets to feed");
+            System.out.println("\nThe Box: Maybe going all in wasn't worth it");
+            System.out.println("The Box: I mean it is the only way to lose ALL of your tokens");
+            System.out.println("The Box: But, hey I appreciate the " + LuckyKnave.bet + " tokens");
+            System.out.println("The Box: You know digital pets to feed");
+            stats(true);
             System.exit(0);
         } else if (boxCutter() == false){
             //resets variables for furture rounds and displays text before starting another round
             roundReset();
-            System.out.println("\nSo would you like to play me again?");
-            System.out.println("Of course it is yes, why else would you be here for a single game?");
-            System.out.println("We are just gonna keep going!");
+            stats(false);
+            System.out.println("\nThe Box: So would you like to play me again?");
+            System.out.println("The Box: Of course it is yes, why else would you be here for a single game?");
+            System.out.println("The Box: We are just gonna keep going!");
         } else if (boxCutter() == true){
             cutterRound();
             LuckyKnave.shopCounter--;
@@ -980,6 +1013,81 @@ public class LuckyKnave {
             inputBank();
         }
         bank();
+    }
+
+    public static void stats(boolean display){
+        //How your stats are displayed at end of game
+        LuckyKnave.roundsPlayed++;
+        if (display == true){
+            System.out.println("\n---Stats across the game---");
+            System.out.println("Total Tokens lost: " + LuckyKnave.tokensLost);
+            System.out.println("Total Tokens gained: " + LuckyKnave.tokensGained);
+            System.out.println("Total upgrades bought: " + LuckyKnave.upgradesBought);
+            System.out.println("Total perishables used: " + LuckyKnave.perishablesUsed);
+            System.out.println("Total Blackjacks drawn: " + blackjackCount);
+            //Make acheivments that also are shown in completion
+            System.out.println("------Good Job Knave!------\n");
+        }
+    }
+
+    public static void achievements(boolean display){
+        //Stores and updates all achievements within the game
+        //Tipper
+            if (LuckyKnave.tipsPayed >= 100){
+                LuckyKnave.tipper = true;
+            }
+        //At least your not Shy
+            if (LuckyKnave.askedAnthoniTimes >= 15){
+                LuckyKnave.notShy = true;
+            }
+        //Not a Knave
+            if (!LuckyKnave.playUpgrades.get(0).equals("")){
+                LuckyKnave.hadUpgrade = true;
+            }
+            if (LuckyKnave.hadUpgrade == true && LuckyKnave.tokens >= 500){
+                LuckyKnave.notKnave = true;
+            }
+        //Real Gambler
+            if (LuckyKnave.tokens >= 1000){
+                LuckyKnave.realGambler = true;
+            }
+        //Steaks are real Meat
+            if (LuckyKnave.steakRoundCount >= 10){
+                LuckyKnave.steakMeat = true;
+            }
+        //More like Lobbers
+            if (LuckyKnave.lobberTimes >= 5){
+                LuckyKnave.boxLobber = true;
+            }
+        //Insured, part of when you used insurance
+        //Two Easy, 2 Cute
+            if (LuckyKnave.timeTEUsed == 1){
+                LuckyKnave.cute = true;
+            }
+        if (display == true){
+            System.out.println("----------Acheivments----------");
+            if (LuckyKnave.tipper == true){
+                System.out.println("\nTipper: Tipped Anthoni a Lot");
+            }
+            if (LuckyKnave.notShy == true){
+                System.out.println("\nAt least your not Shy: You talked to Anthoni a few times");
+            }
+            if (LuckyKnave.notKnave == true){
+                System.out.println("\nNot a Knave: Won 500 Tokens without upgrades");
+            }
+            if (LuckyKnave.realGambler == true){
+                System.out.println("\nReal Gambler: You won over 1000 Tokens");
+            }
+            if (LuckyKnave.steakMeat == true){
+                System.out.println("\nSteak is real Meat: You had High Steaks and won 10 times");
+            }
+            if (LuckyKnave.boxLobber == true){
+                System.out.println("More like Lobbers: Used Box Cutters 5 Times");
+            }
+            if (LuckyKnave.cute == true){
+                System.out.println("Two Easy, 2 Cute: Only used Two Easy once");
+            }
+        }
     }
 
     public static void cutterRound(){
@@ -1000,15 +1108,15 @@ public class LuckyKnave {
                 bustCheck();
             } else {
                 LuckyKnave.turn = false;
-                System.out.println("You got 21?!?");
-                System.out.println("The Box has to cook now!");
+                System.out.println("The Box: You got 21?!?");
+                System.out.println("The Box: The Box has to cook now!");
                 LuckyKnave.TweOne = true;
             }
         }
         } else {
             //prints text if you did get Blackjack
-            System.out.println("You got Blackjack! That's the name of the Game!");
-            System.out.println("Watch me match that!");
+            System.out.println("The Box: You got Blackjack! That's the name of the Game!");
+            System.out.println("The Box: Watch me match that!");
             LuckyKnave.TweOne = true;
         }
         //after the player turn ends the dealer's turn begins 
@@ -1016,6 +1124,7 @@ public class LuckyKnave {
         for (int i = 0; i < LuckyKnave.playUpgrades.size(); i++){
             if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(2))){
                 LuckyKnave.playUpgrades.remove(i);
+                LuckyKnave.perishablesUsed++;
             }
         }
         dealerTurn();
@@ -1099,6 +1208,7 @@ public class LuckyKnave {
                     String YN = LuckyKnave.scanner.next();
                     if (YN.contains("Yes") || YN.equals("yes") || YN.equals("y") || YN.equals("Y")){
                         LuckyKnave.playUpgrades.remove(i);
+                        LuckyKnave.perishablesUsed++;
                         if (firCardredrawn == false){
                             if (((int) LuckyKnave.peakCards.get(0).get(0) != 13 && (int) LuckyKnave.peakCards.get(0).get(0) != 12 && (int) LuckyKnave.peakCards.get(0).get(0) != 11 && (int) LuckyKnave.peakCards.get(0).get(0) != 1)){
                             LuckyKnave.cardTotal = LuckyKnave.cardTotal - (int) LuckyKnave.peakCards.get(0).get(0);
@@ -1194,6 +1304,7 @@ public class LuckyKnave {
                     choseOpt = true;
                 }
                 LuckyKnave.playUpgrades.remove(i);
+                LuckyKnave.perishablesUsed++;
                 hasWYIM = true;
             }
         }
@@ -1219,6 +1330,7 @@ public class LuckyKnave {
             if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(7))){
                 if (remove == true && LuckyKnave.twoEasy == true){
                     LuckyKnave.playUpgrades.remove(i);
+                    LuckyKnave.perishablesUsed++;
                     LuckyKnave.twoEasy = false;
                 }
                 return true;
@@ -1232,7 +1344,9 @@ public class LuckyKnave {
         for (int i = 0; i < LuckyKnave.playUpgrades.size(); i++){
             if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(8))){
                 LuckyKnave.playUpgrades.remove(i);
+                LuckyKnave.perishablesUsed++;
                 LuckyKnave.insurance = Math.toIntExact(Math.round(LuckyKnave.bet * 0.5));
+                LuckyKnave.insured = true;
                 LuckyKnave.roundInsurance = true;
             }
         }
@@ -1265,6 +1379,7 @@ public class LuckyKnave {
             if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(11))){
                 if (LuckyKnave.push == true){
                     LuckyKnave.tokens = LuckyKnave.tokens + Math.toIntExact(Math.round(LuckyKnave.bet * 0.5));
+                    LuckyKnave.tokensGained += Math.toIntExact(Math.round(LuckyKnave.bet * 0.5));
                 }
             }
         }
@@ -1515,6 +1630,9 @@ public class LuckyKnave {
         int item1 = rand.nextInt(14);
         int item2 = rand.nextInt(14);
         int item3 = rand.nextInt(14);
+        if (LuckyKnave.story == 2){
+            story(LuckyKnave.story);
+        }
         while (endShop == false){
         System.out.println("Your Tokens: " + LuckyKnave.tokens);
         System.out.println("Shop is: ");
@@ -1522,7 +1640,8 @@ public class LuckyKnave {
         System.out.println("2: " + LuckyKnave.upgrades.get(noShopRepeat(item2)) + " - Cost: " + costMultiplier(LuckyKnave.cost.get(noShopRepeat(item2))));
         System.out.println("3: " + LuckyKnave.upgrades.get(noShopRepeat(item3)) + " - Cost: " + costMultiplier(LuckyKnave.cost.get(noShopRepeat(item3))));
         System.out.println("4: Exit");
-        System.out.println("\n To buy please enter number of item");
+        System.out.println("5: Ask Anthoni a Question"); //Not added yet
+        System.out.println("\nTo buy or do a action please enter number of item");
         String opt = LuckyKnave.scanner.next();
         if (opt.equals("1") || opt.equals("one") || opt.equals("One")){
             System.out.println("\nYou want " + LuckyKnave.upgrades.get(item1) + " for " + costMultiplier(LuckyKnave.cost.get(item1)) + "? (Y/N)");
@@ -1572,13 +1691,26 @@ public class LuckyKnave {
             } else {
                 System.out.println("Can not understand. Sending back to shop");
             }
-        } else if (opt.equals("4") || opt.equals("Four") || opt.equals("Four")){
+        } else if (opt.equals("4") || opt.equals("Four") || opt.equals("four")){
             endShop = true;
+        } else if (opt.equals("5") || opt.equals("Five") || opt.equals("five")){
+            anthoni();
         } else {
             System.out.println("We can not understand your input please select a option in the shop");
         }
         }
-        System.out.println("Alright back to the rounds!");
+        System.out.println("Leave a tip? (Y/N)");
+        String YN = LuckyKnave.scanner.next();
+        if (YN.contains("Yes") || YN.equals("yes") || YN.equals("y") || YN.equals("Y")){
+            System.out.println("How much?");
+            int tip = LuckyKnave.scanner.nextInt();
+            LuckyKnave.scanner.nextLine();
+            System.out.println("Anthoni: Thank you for the tip of " + tip);
+            LuckyKnave.tipsPayed += tip;
+        } else if (YN.equals("No") || YN.equals("no") || YN.equals("n") || YN.equals("N")){
+            System.out.println("Anthoni: Ok good luck!");
+        }
+        System.out.println("The Box: Alright back to the rounds!");
     }
 
     public static int noShopRepeat(int item){
@@ -1587,6 +1719,7 @@ public class LuckyKnave {
             if (LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(item))){
                 for (int p = 0; p < LuckyKnave.perishables.size(); p++){
                     if (!LuckyKnave.playUpgrades.get(i).equals(LuckyKnave.upgrades.get(LuckyKnave.perishables.get(p)))){
+                        //adds one to the item count, not full proof, but makes sure it is different somewhat
                         item++;
                         if (item > 14){
                             item = 1;
@@ -1596,6 +1729,217 @@ public class LuckyKnave {
             } 
         }
         return item;
+    }
+
+    public static void anthoni(){
+        System.out.println("Anthoni: Yes? Is there something you need to know?");
+        System.out.println("1: \"Can you explain what your selling me?\""); //Upgrades Explanation, which is not said by Anthoni and he doesn't know what was said
+        System.out.println("2: \"Who am I?\""); //Perhaps insight on what The Box said earlier
+        System.out.println("3: \"Who are you?\""); //Learn about Anthoni
+        System.out.println("4: \"What is this place?\""); //Maybe he knows
+        System.out.println("5: \"Can I leave?\""); //You both can ponder it, but No, and not just cause I haven't coded a way out
+        System.out.println("Choose a question to ask by inputting the corresponding number");
+        String opt = LuckyKnave.scanner.nextLine();
+        LuckyKnave.scanner.nextLine();
+        if (opt.equals("1") || opt.equals("One") || opt.equals("one")){
+            System.out.println("Anthoni: Well I guess the Boss gave me a paper to read from...");
+            System.out.println("Anthoni: Which one are you looking for? (Type the name of the upgrade exactly)");
+            String upg = LuckyKnave.scanner.nextLine();
+            if (upg.contains(LuckyKnave.upgrades.get(0))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: You may store tokens in a bank every time you visit the shop");
+                System.out.println("Speaker Voice: Any tokens that are stored gain intrest over time");
+                System.out.println("Speaker Voice: After putting in any tokens you may take some out");
+                System.out.println("Speaker Voice: If you lose all your tokens you don't try again with what is in the bank");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(1))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: You gain 10% more from any win");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(2))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: When you lose to 'The Box' you try again to beat him");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(3))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Once you see your first 2 cards you may redraw them");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(4))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Instead of hitting and standing you may use this [WYIM] to get a guarenteed push after standing");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(5))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: If your first 2 cards are the same you get 15% of your current tokens at the end of the round");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(6))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: If your hand has a value of 10 or 15 you get a blackjack");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(7))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: You may use [Two Easy] instead of hitting or standing to draw a 2 guarenteed as your next card");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(8))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Instead of hitting or standing you can use that [insurance] to cut your loses in half");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(9))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: If you lose over 90% of your tokens in the last round your bet is half as more this round if you win");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(10))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Every face card [Jack, Queen, King] value is now 11");
+                System.out.println("Speaker Voice: Every 2 and 3 value is now 0");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(11))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Pushes reward you half of your bet");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(12))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: When under 30 tokens you gain a multiplier every round you win");
+                System.out.println("Speaker Voice: When making a bet you may use this [High Steaks] to get the multiplier to your bet if you win");
+                System.out.println("If you lose the multiplier is not appleid and is lost");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(13))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Everytime you win you gain a multiplier to your bet, resets if you lose");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else if (upg.contains(LuckyKnave.upgrades.get(14))){
+                System.out.println("Anthoni: Ok, so it says...");
+                System.out.println("*Anthoni becomes frozen and a scratchy voice from a speaker within the shop starts speaking");
+                System.out.println("Speaker Voice: Whenever you get a Jack and a 2 in your hand your bet upon winning is 20% more");
+                System.out.println("*Anthoni Unfreezes*");
+                System.out.println("Anthoni: Uhhhggg");
+                System.out.println("Anthoni: What happened?");
+                System.out.println("Anthoni: You seem to look like you know it now");
+                System.out.println("Anthoni: Anything else I can do for you?");
+                LuckyKnave.askedAnthoniTimes++;
+            } else {
+                System.out.println("Anthoni: That one isn't on my list...");
+                System.out.println("Anthoni: Perhaps you missed a Capital [Letter]");
+            }
+        } else if (opt.equals("2") || opt.equals("Two") || opt.equals("two")){
+            System.out.println("Anthoni: Great Question");
+            System.out.println("Anthoni: Well you seem to be off well");
+            System.out.println("Anthoni: Your wearing a suit after all");
+            System.out.println("Anthoni: Perhaps a company head?");
+            System.out.println("Anthoni: Embezzling funds I bet!");
+            System.out.println("Anthoni: Or perhaps looking the part for something else");
+            System.out.println("Anthoni: Like \"Pursuit of Happiness\" that guy was homeless");
+            System.out.println("Anthoni: Well either way I don't know and can't tell yah");
+            System.out.println("Anthoni: Anything else I can do for you?");
+            LuckyKnave.askedAnthoniTimes++;
+        } else if (opt.equals("3") || opt.equals("Three") || opt.equals("three")){
+            System.out.println("Anthoni: Well...");
+            System.out.println("Anthoni: My nametag says \"Anthoni Antonio Acalepring\"");
+            System.out.println("Triple A: Oh you meant like as a person");
+            System.out.println("Triple A: Well my uniform is a custodian's");
+            System.out.println("Triple A: I am a worker to make sure things are clean or was");
+            System.out.println("Triple A: Now I work here running this shop somehow");
+            System.out.println("Triple A: And just cause you know my full name no nicknames");
+            System.out.println("Anthoni: Anything else I can help you with?");
+            LuckyKnave.askedAnthoniTimes++;
+        } else if (opt.equals("4") || opt.equals("Four") || opt.equals("four")){
+            System.out.println("Anthoni: What is this place?");
+            System.out.println("Anthoni: Well I can tell you at least it is a casino");
+            System.out.println("Anthoni: Honestly it is pretty sketch");
+            System.out.println("Anthoni: I continue living so who cares");
+            System.out.println("Anthonni: Anything else I can help you with?");
+            LuckyKnave.askedAnthoniTimes++;
+        } else if (opt.equals("5") || opt.equals("Five") || opt.equals("five")){
+            System.out.println("Anthoni: Well you can go find a door to leave");
+            System.out.println("Anthoni: The easiest answer is no, which is what I am sticking by");
+            System.out.println("Anthoni: Besides why leave when you can keep earning and winning!");
+            System.out.println("Anthoni: Anything I can help you with");
+            LuckyKnave.askedAnthoniTimes++;
+        }
     }
 
     public static void roundReset(){
@@ -1637,84 +1981,112 @@ public class LuckyKnave {
 
     public static void credits(){
 		//Credits to the people who contributed to this as well the like 3 months I spent making this project
-        System.out.println("\n----The Luckiest Knave----");
-        System.out.println("|  A game made by Owen G  |");
-        System.out.println("| Idea assistence: Claude |");
-        System.out.println("|Code assistence: Gitpilot|");
-        System.out.println("|Playtesting: Richard+Lea |");
-        System.out.println("|Gluon SceneBuilder Guides|");
-        System.out.println("|Luke+Zach for optization |");
-        System.out.println("|Michael for app shoutout |");
-        System.out.println("|Me for making this: Owen |");
-        System.out.println("| We support those at war |");
-        System.out.println("---------Thank you---------");
+        System.out.println("\n--------------The Luckiest Knave--------------");
+        System.out.println("|            A game made by Owen G           |");
+        System.out.println("|           Idea assistence: Claude          |");
+        System.out.println("|        Bug assistence: Github Copilot      |");
+        System.out.println("|   Playtesting: Richard + Lea + Other Zach  |");
+        System.out.println("|         Luke + Zach for optization         |");
+        System.out.println("|           Michael for app shoutout         |");
+        System.out.println("|           Me for making this: Owen         |");
+        System.out.println("|      Thank you for the support elsewhere   |");
+        System.out.println("| We would appreciate if you spread the word |");
+        System.out.println("|   Suggestions open and read on the Github  |");
+        System.out.println("|           We support those at war          |");
+        System.out.println("-------------------Thank you------------------");
     }
 
-    public static void story(){
+    public static void story(int chapter){
 		//More text that is printed, tells some of the plot of the story (Story is not fully devolped)
-        System.out.println("\nHmm? What's this? You don't know why your here?");
-        System.out.println("Or why you ran this?");
-        System.out.println("Seriously you people keep forgetting day by day");
-        System.out.println("Well I don't know, how much you have on you?");
-        System.out.println("Nothing? So you have no money, good thing I hooked you up with some 'Tokens'");
-        System.out.println("Oh and your unemployed. This is making more since now");
-        System.out.println("You need money can't get it and got to gamble for it");
-        System.out.println("And you need a lot?");
-        System.out.println("Thought so. Yeah your going to need a LOT more than 20");
-        System.out.println("And no I am not giving you more I've been told not to risk it for Knaves");
-        System.out.println("Also you gotta visit that shop over there every 5 rounds. Just visit, and get normal things you Knave");
-        System.out.println("People keep telling me Knaves are the only winners here");
-        System.out.println("I doubt so");
-        System.out.println("Besides Knaves just get lucky");
-        System.out.println("The guy who won it all after all just has to be");
-        System.out.println("The Luckiest Knave");
-        System.out.println("Now...");
+        if (chapter == 1){
+            System.out.println("\nThe Box: Hmm? What's this? You don't know why your here?");
+            System.out.println("The Box: Or why you ran this?");
+            System.out.println("The Box: Seriously you people keep forgetting day by day");
+            System.out.println("The Box: Well I don't know, how much you have on you?");
+            System.out.println("The Box: Nothing? So you have no money, good thing I hooked you up with some 'Tokens'");
+            System.out.println("The Box: Oh and your unemployed. This is making more since now");
+            System.out.println("The Box: You need money can't get it and got to gamble for it");
+            System.out.println("The Box: And you need a lot?");
+            System.out.println("The Box: Thought so. Yeah your going to need a LOT more than 20");
+            System.out.println("The Box: And no I am not giving you more I've been told not to risk it for Knaves");
+            System.out.println("The Box: Also you gotta visit that shop over there every 5 rounds. Just visit, and get normal things you Knave");
+            System.out.println("The Box: People keep telling me Knaves are the only winners here");
+            System.out.println("The Box: I doubt so");
+            System.out.println("The Box: Besides Knaves just get lucky");
+            System.out.println("The Box: The guy who won it all after all just has to be");
+            System.out.println("The Box: The Luckiest Knave");
+            System.out.println("The Box: Now...");
+        } else if (chapter == 2){
+            System.out.println("The Box: Well it comes the time to stop playing");
+            System.out.println("The Box: Why? Well you Knave, it is just what I'm told");
+            System.out.println("The Box: Go over to the shop there, it's for you to spend at or something");
+            System.out.println("The Box: Leisurelies or something");
+            System.out.println("...");
+            System.out.println("*You have made your way to the shop*");
+            System.out.println("\n???: Oh hello there good person");
+            System.out.println("???: No wait, your not a good one");
+            System.out.println("???: A knave I bet, stripped of his goods forced to come to try to get it back");
+            System.out.println("???: To be taught a lesson...");
+            System.out.println("???: Well either way, knave, you may buy something or not");
+            System.out.println("???: The Box just will send you here every 5 rounds");
+            System.out.println("???: Doesn't matter if you buy anything or not");
+            System.out.println("???: And if you wish to know who I am");
+            System.out.println("???: I'm Anthoni");
+            System.out.println("Anthoni: I have no idea what these things are I am selling");
+            System.out.println("Anthoni: Boss just gives them to me");
+            System.out.println("Anthoni: Just marked boxes");
+            System.out.println("Anthoni: Please buy one, leave a tip too\n");
+        } else if (chapter == 3){
+            //Do not know what to right for this right now
+            System.out.println("");
+        }
+        LuckyKnave.story++;
     }
 
     public static void main(String[] args){
         assignUpgrades();
         //prints text at running of code
-        System.out.println("Would you like to play a Game of Blackjack?");
-        System.out.println("Well you already knew this when you ran the script");
-        System.out.println("Anyways we have 'Tokens' round here, I'll start you off with 20");
-        System.out.println("So what is your first bet? And we don't take no jibberjabber about nothing but the number");
-        System.out.println("Oh but I forgot... You may not know how to play, then again you might be a seasoned player at this...");
-        System.out.println("How about you just tell me can you play? (Y/N)");
+        System.out.println("???: Would you like to play a Game of Blackjack?");
+        System.out.println("???: Well you already knew this when you ran the script");
+        System.out.println("???: Anyways we have 'Tokens' round here, I'll start you off with 20");
+        System.out.println("???: So what is your first bet? And we don't take no jibberjabber about nothing but the number");
+        System.out.println("???: Oh but I forgot... You may not know how to play, then again you might be a seasoned player at this...");
+        System.out.println("???: How about you just tell me can you play? (Y/N)");
         //scans for a N or n to determine whether to explain how to play blackjack or not
         String YN = LuckyKnave.scanner.next();
         if (YN.equals("N") || YN.equals("n")){
             //explanation of blackjack with personality
-            System.out.println("Oh so you don't know! Let me hook you up with the knowledge");
-            System.out.println("So before anything happens you place a bet");
-            System.out.println("You can go safe or risky with your bets low or high");
-            System.out.println("As a new person I would play safe, but as I am the house you should go risky, bet higher");
-            System.out.println("Consider it a tip");
-            System.out.println("Anyways the game actually starts after placing your bet");
-            System.out.println("You are dealt 2 cards by me");
-            System.out.println("Your cards have number value that being the number on a card");
-            System.out.println("But if it is a face card, you know a Jack, Queen, or King it counts as 10 flat");
-            System.out.println("But the Ace is special it can be 11 or 1, luckily I make your life easy and just make it whatever is convient for you on the spot");
-            System.out.println("Oh yeah I also total up your card count anyways so no real need to know the values, but it is in my contract!");
-            System.out.println("So once we have are cards we are trying to get their total value to 21");
-            System.out.println("21 is a lucky number you know, also a nice age to be at, very crisp");
-            System.out.println("And consider yourself lucky if you get a Ace and a 10 or you-know-what-not");
-            System.out.println("Everytime you win against the house who is also playing to get as close to 21 you double your bet and get your tokens back");
-            System.out.println("If you do get Blackjack you know or 21 you also get another third more than your original bet before we double it");
-            System.out.println("Also don't go over 21, you lose if you do, we call that a 'bust'");
-            System.out.println("And don't tie with me either, called a 'push' you get your money back");
-            System.out.println("Almost forgot but you have 2 actions you can do when it is your turn");
-            System.out.println("You can Hit or stand");
-            System.out.println("So you can hit something or stand up out of your chair");
-            System.out.println("Haha you fell for it! Yeah sye nah cuh, hitting gives you another random card, and standing says your good with the card value you have");
-            System.out.println("Also 1 last thing before I absolutly luck you out is that while most people call me the house I am 'The Box' round these parts");
-            System.out.println("Can't round out my corners");
-            System.out.println("Anyways good luck!");
+            System.out.println("???: Oh so you don't know! Let me hook you up with the knowledge");
+            System.out.println("???: So before anything happens you place a bet");
+            System.out.println("???: You can go safe or risky with your bets low or high");
+            System.out.println("???: As a new person I would play safe, but as I am the house you should go risky, bet higher");
+            System.out.println("???: Consider it a tip");
+            System.out.println("???: Anyways the game actually starts after placing your bet");
+            System.out.println("???: You are dealt 2 cards by me");
+            System.out.println("???: Your cards have number value that being the number on a card");
+            System.out.println("???: But if it is a face card, you know a Jack, Queen, or King it counts as 10 flat");
+            System.out.println("???: But the Ace is special it can be 11 or 1, luckily I make your life easy and just make it whatever is convient for you on the spot");
+            System.out.println("???: Oh yeah I also total up your card count anyways so no real need to know the values, but it is in my contract!");
+            System.out.println("???: So once we have are cards we are trying to get their total value to 21");
+            System.out.println("???: 21 is a lucky number you know, also a nice age to be at, very crisp");
+            System.out.println("???: And consider yourself lucky if you get a Ace and a 10 or you-know-what-not");
+            System.out.println("???: Everytime you win against the house who is also playing to get as close to 21 you double your bet and get your tokens back");
+            System.out.println("???: If you do get Blackjack you know or 21 you also get another third more than your original bet before we double it");
+            System.out.println("???: Also don't go over 21, you lose if you do, we call that a 'bust'");
+            System.out.println("???: And don't tie with me either, called a 'push' you get your money back");
+            System.out.println("???: Almost forgot but you have 2 actions you can do when it is your turn");
+            System.out.println("???: You can Hit or stand");
+            System.out.println("???: So you can hit something or stand up out of your chair");
+            System.out.println("???: Haha you fell for it! Yeah sye nah cuh, hitting gives you another random card, and standing says your good with the card value you have");
+            System.out.println("???: Also 1 last thing before I absolutly luck you out is that while most people call me the house I am 'The Box' round these parts");
+            System.out.println("The Box: Can't round out my corners");
+            System.out.println("The Box: Anyways good luck!");
             System.out.println("\nAlso side note. No splits if you want to know");
-            story();
+            story(LuckyKnave.story);
 	        startRound();
         } else {
             //if you said yes or anything but no to the question above it starts the round
-            story();
+            story(LuckyKnave.story);
             startRound();
         }
         while (LuckyKnave.tokens > 0){
