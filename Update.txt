@@ -1,0 +1,21 @@
+New Updates to "The Luckiest Knave" v2.0
+
+Added more lore or general story Including:
+Shop Keeper Anthoni Antonio AcaleSpring, who you can tip and asks questions about what upgrades do as well as other things
+And Name to prints to tell who is speaking
+
+Now the game keeps track of certain stats across the rounds and displays them when you Lose
+There is now in-game acheivements that you see at the end of your rounds with that stats (These achievements do not carry across script runs)
+Acheivements Include:
+Tipper
+At least your not Shy
+Not a Knave 
+Real Gambler
+Steaks are Real Meat
+More like Lobbers
+Insured
+Two Easy, 2 Cute
+
+More Acheivments are to come and them being consistently shown across all script runs
+
+Credits are now more in-depth and include more people who have contributed
