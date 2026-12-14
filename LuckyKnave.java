@@ -990,11 +990,13 @@ public class LuckyKnave {
             System.out.println("The Box: But, hey I appreciate the " + LuckyKnave.bet + " tokens");
             System.out.println("The Box: You know digital pets to feed");
             stats(true);
+			achievements(true);
             System.exit(0);
         } else if (boxCutter() == false){
             //resets variables for furture rounds and displays text before starting another round
             roundReset();
             stats(false);
+			achievements(false);
             System.out.println("\nThe Box: So would you like to play me again?");
             System.out.println("The Box: Of course it is yes, why else would you be here for a single game?");
             System.out.println("The Box: We are just gonna keep going!");
